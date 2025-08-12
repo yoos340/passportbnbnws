@@ -1,0 +1,3175 @@
+<!DOCTYPE html><!--Ui4Fe9iOsS8mANrRgkLDL-->
+<html lang="en" data-scrapbook-source="" data-scrapbook-create="20250802021922844">
+
+<head>
+  <style type="text/css">
+    :root {
+      --toastify-color-light: #fff;
+      --toastify-color-dark: #121212;
+      --toastify-color-info: #3498db;
+      --toastify-color-success: #07bc0c;
+      --toastify-color-warning: #f1c40f;
+      --toastify-color-error: hsl(6, 78%, 57%);
+      --toastify-color-transparent: rgba(255, 255, 255, .7);
+      --toastify-icon-color-info: var(--toastify-color-info);
+      --toastify-icon-color-success: var(--toastify-color-success);
+      --toastify-icon-color-warning: var(--toastify-color-warning);
+      --toastify-icon-color-error: var(--toastify-color-error);
+      --toastify-container-width: fit-content;
+      --toastify-toast-width: 320px;
+      --toastify-toast-offset: 16px;
+      --toastify-toast-top: max(var(--toastify-toast-offset), env(safe-area-inset-top));
+      --toastify-toast-right: max(var(--toastify-toast-offset), env(safe-area-inset-right));
+      --toastify-toast-left: max(var(--toastify-toast-offset), env(safe-area-inset-left));
+      --toastify-toast-bottom: max(var(--toastify-toast-offset), env(safe-area-inset-bottom));
+      --toastify-toast-background: #fff;
+      --toastify-toast-padding: 14px;
+      --toastify-toast-min-height: 64px;
+      --toastify-toast-max-height: 800px;
+      --toastify-toast-bd-radius: 6px;
+      --toastify-toast-shadow: 0px 4px 12px rgba(0, 0, 0, .1);
+      --toastify-font-family: sans-serif;
+      --toastify-z-index: 9999;
+      --toastify-text-color-light: #757575;
+      --toastify-text-color-dark: #fff;
+      --toastify-text-color-info: #fff;
+      --toastify-text-color-success: #fff;
+      --toastify-text-color-warning: #fff;
+      --toastify-text-color-error: #fff;
+      --toastify-spinner-color: #616161;
+      --toastify-spinner-color-empty-area: #e0e0e0;
+      --toastify-color-progress-light: linear-gradient(to right, #4cd964, #5ac8fa, #007aff, #34aadc, #5856d6, #ff2d55);
+      --toastify-color-progress-dark: #bb86fc;
+      --toastify-color-progress-info: var(--toastify-color-info);
+      --toastify-color-progress-success: var(--toastify-color-success);
+      --toastify-color-progress-warning: var(--toastify-color-warning);
+      --toastify-color-progress-error: var(--toastify-color-error);
+      --toastify-color-progress-bgo: .2
+    }
+
+    .Toastify__toast-container {
+      z-index: var(--toastify-z-index);
+      -webkit-transform: translate3d(0, 0, var(--toastify-z-index));
+      position: fixed;
+      width: var(--toastify-container-width);
+      box-sizing: border-box;
+      color: #fff;
+      display: flex;
+      flex-direction: column
+    }
+
+    .Toastify__toast-container--top-left {
+      top: var(--toastify-toast-top);
+      left: var(--toastify-toast-left)
+    }
+
+    .Toastify__toast-container--top-center {
+      top: var(--toastify-toast-top);
+      left: 50%;
+      transform: translate(-50%);
+      align-items: center
+    }
+
+    .Toastify__toast-container--top-right {
+      top: var(--toastify-toast-top);
+      right: var(--toastify-toast-right);
+      align-items: end
+    }
+
+    .Toastify__toast-container--bottom-left {
+      bottom: var(--toastify-toast-bottom);
+      left: var(--toastify-toast-left)
+    }
+
+    .Toastify__toast-container--bottom-center {
+      bottom: var(--toastify-toast-bottom);
+      left: 50%;
+      transform: translate(-50%);
+      align-items: center
+    }
+
+    .Toastify__toast-container--bottom-right {
+      bottom: var(--toastify-toast-bottom);
+      right: var(--toastify-toast-right);
+      align-items: end
+    }
+
+    .Toastify__toast {
+      --y: 0;
+      position: relative;
+      touch-action: none;
+      width: var(--toastify-toast-width);
+      min-height: var(--toastify-toast-min-height);
+      box-sizing: border-box;
+      margin-bottom: 1rem;
+      padding: var(--toastify-toast-padding);
+      border-radius: var(--toastify-toast-bd-radius);
+      box-shadow: var(--toastify-toast-shadow);
+      max-height: var(--toastify-toast-max-height);
+      font-family: var(--toastify-font-family);
+      z-index: 0;
+      display: flex;
+      flex: 1 auto;
+      align-items: center;
+      word-break: break-word
+    }
+
+    @media only screen and (max-width: 480px) {
+      .Toastify__toast-container {
+        width: 100vw;
+        left: env(safe-area-inset-left);
+        margin: 0
+      }
+
+      .Toastify__toast-container--top-left,
+      .Toastify__toast-container--top-center,
+      .Toastify__toast-container--top-right {
+        top: env(safe-area-inset-top);
+        transform: translate(0)
+      }
+
+      .Toastify__toast-container--bottom-left,
+      .Toastify__toast-container--bottom-center,
+      .Toastify__toast-container--bottom-right {
+        bottom: env(safe-area-inset-bottom);
+        transform: translate(0)
+      }
+
+      .Toastify__toast-container--rtl {
+        right: env(safe-area-inset-right);
+        left: initial
+      }
+
+      .Toastify__toast {
+        --toastify-toast-width: 100%;
+        margin-bottom: 0;
+        border-radius: 0
+      }
+    }
+
+    .Toastify__toast-container[data-stacked=true] {
+      width: var(--toastify-toast-width)
+    }
+
+    .Toastify__toast--stacked {
+      position: absolute;
+      width: 100%;
+      transform: translate3d(0, var(--y), 0) scale(var(--s));
+      transition: transform .3s
+    }
+
+    .Toastify__toast--stacked[data-collapsed] .Toastify__toast-body,
+    .Toastify__toast--stacked[data-collapsed] .Toastify__close-button {
+      transition: opacity .1s
+    }
+
+    .Toastify__toast--stacked[data-collapsed=false] {
+      overflow: visible
+    }
+
+    .Toastify__toast--stacked[data-collapsed=true]:not(:last-child)>* {
+      opacity: 0
+    }
+
+    .Toastify__toast--stacked:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: calc(var(--g) * 1px);
+      bottom: 100%
+    }
+
+    .Toastify__toast--stacked[data-pos=top] {
+      top: 0
+    }
+
+    .Toastify__toast--stacked[data-pos=bot] {
+      bottom: 0
+    }
+
+    .Toastify__toast--stacked[data-pos=bot].Toastify__toast--stacked:before {
+      transform-origin: top
+    }
+
+    .Toastify__toast--stacked[data-pos=top].Toastify__toast--stacked:before {
+      transform-origin: bottom
+    }
+
+    .Toastify__toast--stacked:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      transform: scaleY(3);
+      z-index: -1
+    }
+
+    .Toastify__toast--rtl {
+      direction: rtl
+    }
+
+    .Toastify__toast--close-on-click {
+      cursor: pointer
+    }
+
+    .Toastify__toast-icon {
+      margin-inline-end: 10px;
+      width: 22px;
+      flex-shrink: 0;
+      display: flex
+    }
+
+    .Toastify--animate {
+      animation-fill-mode: both;
+      animation-duration: .5s
+    }
+
+    .Toastify--animate-icon {
+      animation-fill-mode: both;
+      animation-duration: .3s
+    }
+
+    .Toastify__toast-theme--dark {
+      background: var(--toastify-color-dark);
+      color: var(--toastify-text-color-dark)
+    }
+
+    .Toastify__toast-theme--light,
+    .Toastify__toast-theme--colored.Toastify__toast--default {
+      background: var(--toastify-color-light);
+      color: var(--toastify-text-color-light)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--info {
+      color: var(--toastify-text-color-info);
+      background: var(--toastify-color-info)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--success {
+      color: var(--toastify-text-color-success);
+      background: var(--toastify-color-success)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--warning {
+      color: var(--toastify-text-color-warning);
+      background: var(--toastify-color-warning)
+    }
+
+    .Toastify__toast-theme--colored.Toastify__toast--error {
+      color: var(--toastify-text-color-error);
+      background: var(--toastify-color-error)
+    }
+
+    .Toastify__progress-bar-theme--light {
+      background: var(--toastify-color-progress-light)
+    }
+
+    .Toastify__progress-bar-theme--dark {
+      background: var(--toastify-color-progress-dark)
+    }
+
+    .Toastify__progress-bar--info {
+      background: var(--toastify-color-progress-info)
+    }
+
+    .Toastify__progress-bar--success {
+      background: var(--toastify-color-progress-success)
+    }
+
+    .Toastify__progress-bar--warning {
+      background: var(--toastify-color-progress-warning)
+    }
+
+    .Toastify__progress-bar--error {
+      background: var(--toastify-color-progress-error)
+    }
+
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--info,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--success,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--warning,
+    .Toastify__progress-bar-theme--colored.Toastify__progress-bar--error {
+      background: var(--toastify-color-transparent)
+    }
+
+    .Toastify__close-button {
+      color: #fff;
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: transparent;
+      outline: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      opacity: .7;
+      transition: .3s ease;
+      z-index: 1
+    }
+
+    .Toastify__toast--rtl .Toastify__close-button {
+      left: 6px;
+      right: unset
+    }
+
+    .Toastify__close-button--light {
+      color: #000;
+      opacity: .3
+    }
+
+    .Toastify__close-button>svg {
+      fill: currentColor;
+      height: 16px;
+      width: 14px
+    }
+
+    .Toastify__close-button:hover,
+    .Toastify__close-button:focus {
+      opacity: 1
+    }
+
+    @keyframes Toastify__trackProgress {
+      0% {
+        transform: scaleX(1)
+      }
+
+      to {
+        transform: scaleX(0)
+      }
+    }
+
+    .Toastify__progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: .7;
+      transform-origin: left
+    }
+
+    .Toastify__progress-bar--animated {
+      animation: Toastify__trackProgress linear 1 forwards
+    }
+
+    .Toastify__progress-bar--controlled {
+      transition: transform .2s
+    }
+
+    .Toastify__progress-bar--rtl {
+      right: 0;
+      left: initial;
+      transform-origin: right;
+      border-bottom-left-radius: initial
+    }
+
+    .Toastify__progress-bar--wrp {
+      position: absolute;
+      overflow: hidden;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      border-bottom-left-radius: var(--toastify-toast-bd-radius);
+      border-bottom-right-radius: var(--toastify-toast-bd-radius)
+    }
+
+    .Toastify__progress-bar--wrp[data-hidden=true] {
+      opacity: 0
+    }
+
+    .Toastify__progress-bar--bg {
+      opacity: var(--toastify-color-progress-bgo);
+      width: 100%;
+      height: 100%
+    }
+
+    .Toastify__spinner {
+      width: 20px;
+      height: 20px;
+      box-sizing: border-box;
+      border: 2px solid;
+      border-radius: 100%;
+      border-color: var(--toastify-spinner-color-empty-area);
+      border-right-color: var(--toastify-spinner-color);
+      animation: Toastify__spin .65s linear infinite
+    }
+
+    @keyframes Toastify__bounceInRight {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(3000px, 0, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(-25px, 0, 0)
+      }
+
+      75% {
+        transform: translate3d(10px, 0, 0)
+      }
+
+      90% {
+        transform: translate3d(-5px, 0, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutRight {
+      20% {
+        opacity: 1;
+        transform: translate3d(-20px, var(--y), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(2000px, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInLeft {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(-3000px, 0, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(25px, 0, 0)
+      }
+
+      75% {
+        transform: translate3d(-10px, 0, 0)
+      }
+
+      90% {
+        transform: translate3d(5px, 0, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutLeft {
+      20% {
+        opacity: 1;
+        transform: translate3d(20px, var(--y), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(-2000px, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInUp {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 3000px, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(0, -20px, 0)
+      }
+
+      75% {
+        transform: translate3d(0, 10px, 0)
+      }
+
+      90% {
+        transform: translate3d(0, -5px, 0)
+      }
+
+      to {
+        transform: translateZ(0)
+      }
+    }
+
+    @keyframes Toastify__bounceOutUp {
+      20% {
+        transform: translate3d(0, calc(var(--y) - 10px), 0)
+      }
+
+      40%,
+      45% {
+        opacity: 1;
+        transform: translate3d(0, calc(var(--y) + 20px), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, -2000px, 0)
+      }
+    }
+
+    @keyframes Toastify__bounceInDown {
+
+      0%,
+      60%,
+      75%,
+      90%,
+      to {
+        animation-timing-function: cubic-bezier(.215, .61, .355, 1)
+      }
+
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -3000px, 0)
+      }
+
+      60% {
+        opacity: 1;
+        transform: translate3d(0, 25px, 0)
+      }
+
+      75% {
+        transform: translate3d(0, -10px, 0)
+      }
+
+      90% {
+        transform: translate3d(0, 5px, 0)
+      }
+
+      to {
+        transform: none
+      }
+    }
+
+    @keyframes Toastify__bounceOutDown {
+      20% {
+        transform: translate3d(0, calc(var(--y) - 10px), 0)
+      }
+
+      40%,
+      45% {
+        opacity: 1;
+        transform: translate3d(0, calc(var(--y) + 20px), 0)
+      }
+
+      to {
+        opacity: 0;
+        transform: translate3d(0, 2000px, 0)
+      }
+    }
+
+    .Toastify__bounce-enter--top-left,
+    .Toastify__bounce-enter--bottom-left {
+      animation-name: Toastify__bounceInLeft
+    }
+
+    .Toastify__bounce-enter--top-right,
+    .Toastify__bounce-enter--bottom-right {
+      animation-name: Toastify__bounceInRight
+    }
+
+    .Toastify__bounce-enter--top-center {
+      animation-name: Toastify__bounceInDown
+    }
+
+    .Toastify__bounce-enter--bottom-center {
+      animation-name: Toastify__bounceInUp
+    }
+
+    .Toastify__bounce-exit--top-left,
+    .Toastify__bounce-exit--bottom-left {
+      animation-name: Toastify__bounceOutLeft
+    }
+
+    .Toastify__bounce-exit--top-right,
+    .Toastify__bounce-exit--bottom-right {
+      animation-name: Toastify__bounceOutRight
+    }
+
+    .Toastify__bounce-exit--top-center {
+      animation-name: Toastify__bounceOutUp
+    }
+
+    .Toastify__bounce-exit--bottom-center {
+      animation-name: Toastify__bounceOutDown
+    }
+
+    @keyframes Toastify__zoomIn {
+      0% {
+        opacity: 0;
+        transform: scale3d(.3, .3, .3)
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    @keyframes Toastify__zoomOut {
+      0% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0;
+        transform: translate3d(0, var(--y), 0) scale3d(.3, .3, .3)
+      }
+
+      to {
+        opacity: 0
+      }
+    }
+
+    .Toastify__zoom-enter {
+      animation-name: Toastify__zoomIn
+    }
+
+    .Toastify__zoom-exit {
+      animation-name: Toastify__zoomOut
+    }
+
+    @keyframes Toastify__flipIn {
+      0% {
+        transform: perspective(400px) rotateX(90deg);
+        animation-timing-function: ease-in;
+        opacity: 0
+      }
+
+      40% {
+        transform: perspective(400px) rotateX(-20deg);
+        animation-timing-function: ease-in
+      }
+
+      60% {
+        transform: perspective(400px) rotateX(10deg);
+        opacity: 1
+      }
+
+      80% {
+        transform: perspective(400px) rotateX(-5deg)
+      }
+
+      to {
+        transform: perspective(400px)
+      }
+    }
+
+    @keyframes Toastify__flipOut {
+      0% {
+        transform: translate3d(0, var(--y), 0) perspective(400px)
+      }
+
+      30% {
+        transform: translate3d(0, var(--y), 0) perspective(400px) rotateX(-20deg);
+        opacity: 1
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0) perspective(400px) rotateX(90deg);
+        opacity: 0
+      }
+    }
+
+    .Toastify__flip-enter {
+      animation-name: Toastify__flipIn
+    }
+
+    .Toastify__flip-exit {
+      animation-name: Toastify__flipOut
+    }
+
+    @keyframes Toastify__slideInRight {
+      0% {
+        transform: translate3d(110%, 0, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInLeft {
+      0% {
+        transform: translate3d(-110%, 0, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInUp {
+      0% {
+        transform: translate3d(0, 110%, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideInDown {
+      0% {
+        transform: translate3d(0, -110%, 0);
+        visibility: visible
+      }
+
+      to {
+        transform: translate3d(0, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutRight {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(110%, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutLeft {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(-110%, var(--y), 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutDown {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(0, 500px, 0)
+      }
+    }
+
+    @keyframes Toastify__slideOutUp {
+      0% {
+        transform: translate3d(0, var(--y), 0)
+      }
+
+      to {
+        visibility: hidden;
+        transform: translate3d(0, -500px, 0)
+      }
+    }
+
+    .Toastify__slide-enter--top-left,
+    .Toastify__slide-enter--bottom-left {
+      animation-name: Toastify__slideInLeft
+    }
+
+    .Toastify__slide-enter--top-right,
+    .Toastify__slide-enter--bottom-right {
+      animation-name: Toastify__slideInRight
+    }
+
+    .Toastify__slide-enter--top-center {
+      animation-name: Toastify__slideInDown
+    }
+
+    .Toastify__slide-enter--bottom-center {
+      animation-name: Toastify__slideInUp
+    }
+
+    .Toastify__slide-exit--top-left,
+    .Toastify__slide-exit--bottom-left {
+      animation-name: Toastify__slideOutLeft;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--top-right,
+    .Toastify__slide-exit--bottom-right {
+      animation-name: Toastify__slideOutRight;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--top-center {
+      animation-name: Toastify__slideOutUp;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    .Toastify__slide-exit--bottom-center {
+      animation-name: Toastify__slideOutDown;
+      animation-timing-function: ease-in;
+      animation-duration: .3s
+    }
+
+    @keyframes Toastify__spin {
+      0% {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="user-scalable=0,initial-scale=1,maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="afc91d47acdee0dc.css" data-precedence="next">
+  <link rel="stylesheet" href="3aaed679916b6d51.css" data-precedence="next">
+  <link rel="stylesheet" href="0daf87527a6b0511.css" data-precedence="next">
+  <link rel="stylesheet" href="b8075313926dba77.css" data-precedence="next">
+  <link rel="stylesheet" href="332383631e72834c.css" data-precedence="next">
+  <link rel="icon" href="favicon.ico">
+  <meta name="next-size-adjust" content="">
+  <title>BAS</title>
+  <meta name="description" content="BAS">
+  <style type="text/css">
+    .rfm-marquee-container {
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      width: var(--width);
+      transform: var(--transform);
+    }
+
+    .rfm-marquee-container:hover div {
+      animation-play-state: var(--pause-on-hover);
+    }
+
+    .rfm-marquee-container:active div {
+      animation-play-state: var(--pause-on-click);
+    }
+
+    .rfm-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rfm-overlay::before,
+    .rfm-overlay::after {
+      background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0));
+      content: "";
+      height: 100%;
+      position: absolute;
+      width: var(--gradient-width);
+      z-index: 2;
+      pointer-events: none;
+      touch-action: none;
+    }
+
+    .rfm-overlay::after {
+      right: 0;
+      top: 0;
+      transform: rotateZ(180deg);
+    }
+
+    .rfm-overlay::before {
+      left: 0;
+      top: 0;
+    }
+
+    .rfm-marquee {
+      flex: 0 0 auto;
+      min-width: var(--min-width);
+      z-index: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      animation: scroll var(--duration) linear var(--delay) var(--iteration-count);
+      animation-play-state: var(--play);
+      animation-delay: var(--delay);
+      animation-direction: var(--direction);
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0%);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .rfm-initial-child-container {
+      flex: 0 0 auto;
+      display: flex;
+      min-width: auto;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .rfm-child {
+      transform: var(--transform);
+    }
+  </style>
+  <style data-emotion="css-global" data-s="">
+    @keyframes mui-auto-fill {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill-cancel {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill-cancel {
+      0% {
+        display: block;
+      }
+    }
+  </style>
+  <style data-emotion="css-global" data-s="">
+    @keyframes mui-auto-fill {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill-cancel {
+      0% {
+        display: block;
+      }
+    }
+
+    @keyframes mui-auto-fill-cancel {
+      0% {
+        display: block;
+      }
+    }
+  </style>
+  <style data-emotion="css" data-s="">
+    @media print {
+      .css-1k371a6 {
+        position: absolute !important;
+      }
+    }
+
+    .css-kge0eu {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .css-lkld8c {
+      display: table;
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0px;
+    }
+
+    .css-lkld8c caption {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.43;
+      letter-spacing: 0.01071em;
+      padding: 16px;
+      color: rgba(0, 0, 0, 0.6);
+      text-align: left;
+      caption-side: bottom;
+    }
+
+    .css-1wbz3t9 {
+      display: table-header-group;
+    }
+
+    .css-1gqug66 {
+      color: inherit;
+      display: table-row;
+      vertical-align: middle;
+      outline: 0px;
+    }
+
+    .css-1gqug66.MuiTableRow-hover:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    .css-1gqug66.Mui-selected {
+      background-color: rgba(25, 118, 210, 0.08);
+    }
+
+    .css-1gqug66.Mui-selected:hover {
+      background-color: rgba(25, 118, 210, 0.12);
+    }
+
+    .css-8coetn {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+      letter-spacing: 0.01071em;
+      display: table-cell;
+      vertical-align: inherit;
+      border-bottom: 1px solid rgb(224, 224, 224);
+      text-align: left;
+      padding: 16px;
+      color: rgba(0, 0, 0, 0.87);
+      position: sticky;
+      top: 0px;
+      z-index: 2;
+      background-color: rgb(255, 255, 255);
+    }
+
+    .css-1xnox0e {
+      display: table-row-group;
+    }
+
+    .css-nhb8h9 {
+      display: flex;
+      flex-wrap: wrap;
+      -moz-box-align: center;
+      align-items: center;
+      padding: 0px;
+      margin: 0px;
+      list-style: none;
+    }
+
+    .css-1dk1fcr {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.43;
+      letter-spacing: 0.01071em;
+      border-radius: 4px;
+      text-align: center;
+      box-sizing: border-box;
+      min-width: 32px;
+      height: 32px;
+      padding: 0px 6px;
+      margin: 0px 3px;
+      color: rgba(0, 0, 0, 0.87);
+      transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1), background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.23);
+    }
+
+    .css-1dk1fcr.Mui-focusVisible {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    .css-1dk1fcr.Mui-disabled {
+      opacity: 0.38;
+    }
+
+    .css-1dk1fcr:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (hover: none) {
+      .css-1dk1fcr:hover {
+        background-color: transparent;
+      }
+    }
+
+    .css-1dk1fcr.Mui-selected {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .css-1dk1fcr.Mui-selected:hover {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    @media (hover: none) {
+      .css-1dk1fcr.Mui-selected:hover {
+        background-color: rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    .css-1dk1fcr.Mui-selected.Mui-focusVisible {
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .css-1dk1fcr.Mui-selected.Mui-disabled {
+      opacity: 1;
+      color: rgba(0, 0, 0, 0.26);
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .css-1dk1fcr.Mui-selected.Mui-disabled {
+      border-color: rgba(0, 0, 0, 0.12);
+      color: rgba(0, 0, 0, 0.26);
+    }
+
+    .css-2gftvx {
+      display: inline-flex;
+      -moz-box-align: center;
+      align-items: center;
+      -moz-box-pack: center;
+      justify-content: center;
+      position: relative;
+      background-color: transparent;
+      outline: 0px;
+      cursor: pointer;
+      user-select: none;
+      vertical-align: middle;
+      appearance: none;
+      text-decoration: none;
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.43;
+      letter-spacing: 0.01071em;
+      border-radius: 4px;
+      text-align: center;
+      box-sizing: border-box;
+      min-width: 32px;
+      height: 32px;
+      padding: 0px 6px;
+      margin: 0px 3px;
+      color: rgba(0, 0, 0, 0.87);
+      transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1), background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.23);
+    }
+
+    .css-2gftvx.Mui-disabled {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    @media print {
+      .css-2gftvx {
+        print-color-adjust: exact;
+      }
+    }
+
+    .css-2gftvx.Mui-focusVisible {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    .css-2gftvx.Mui-disabled {
+      opacity: 0.38;
+    }
+
+    .css-2gftvx:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    @media (hover: none) {
+      .css-2gftvx:hover {
+        background-color: transparent;
+      }
+    }
+
+    .css-2gftvx.Mui-selected {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .css-2gftvx.Mui-selected:hover {
+      background-color: rgba(0, 0, 0, 0.12);
+    }
+
+    @media (hover: none) {
+      .css-2gftvx.Mui-selected:hover {
+        background-color: rgba(0, 0, 0, 0.08);
+      }
+    }
+
+    .css-2gftvx.Mui-selected.Mui-focusVisible {
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+
+    .css-2gftvx.Mui-selected.Mui-disabled {
+      opacity: 1;
+      color: rgba(0, 0, 0, 0.26);
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .css-2gftvx.Mui-selected.Mui-disabled {
+      border-color: rgba(0, 0, 0, 0.12);
+      color: rgba(0, 0, 0, 0.26);
+    }
+
+    .css-zsr9xi {
+      font-size: 1.25rem;
+      margin: 0px -8px;
+    }
+
+    .css-lrb33l {
+      user-select: none;
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      fill: currentcolor;
+      flex-shrink: 0;
+      transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 1.25rem;
+      margin: 0px -8px;
+    }
+
+    .css-h5z058 {
+      position: fixed;
+      z-index: 1300;
+      inset: 0px;
+      visibility: hidden;
+    }
+
+    @media print {
+      .css-h5z058 {
+        position: absolute !important;
+      }
+    }
+
+    .css-1mbdz04 {
+      z-index: -1;
+    }
+
+    .css-919eu4 {
+      position: fixed;
+      display: flex;
+      -moz-box-align: center;
+      align-items: center;
+      -moz-box-pack: center;
+      justify-content: center;
+      inset: 0px;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    .css-ekeie0 {
+      height: 100%;
+      outline: 0px;
+      display: flex;
+      -moz-box-pack: center;
+      justify-content: center;
+      -moz-box-align: center;
+      align-items: center;
+    }
+
+    @media print {
+      .css-ekeie0 {
+        height: auto;
+      }
+    }
+
+    .css-p4xrl8 {
+      margin: 32px;
+      position: relative;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100% - 64px);
+      max-width: calc(100% - 64px);
+    }
+
+    @media print {
+      .css-p4xrl8 {
+        overflow-y: visible;
+        box-shadow: none;
+      }
+    }
+
+    .css-1g5f7gc {
+      background-color: rgb(255, 255, 255);
+      color: rgba(0, 0, 0, 0.87);
+      transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 4px;
+      box-shadow: rgba(0, 0, 0, 0.2) 0px 11px 15px -7px, rgba(0, 0, 0, 0.14) 0px 24px 38px 3px, rgba(0, 0, 0, 0.12) 0px 9px 46px 8px;
+      margin: 32px;
+      position: relative;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100% - 64px);
+      max-width: calc(100% - 64px);
+    }
+
+    @media print {
+      .css-1g5f7gc {
+        overflow-y: visible;
+        box-shadow: none;
+      }
+    }
+
+    .css-z01bqi {
+      display: inline-block;
+      color: rgb(25, 118, 210);
+      animation: 1.4s linear infinite animation-61bdi0;
+    }
+
+    @keyframes animation-61bdi0 {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes animation-61bdi0 {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .css-13o7eu2 {
+      display: block;
+    }
+
+    .css-14891ef {
+      stroke: currentcolor;
+      stroke-dasharray: 80px, 200px;
+      stroke-dashoffset: 0px;
+      animation: 1.4s ease-in-out infinite animation-1p2h4ri;
+    }
+
+    @keyframes animation-1p2h4ri {
+      0% {
+        stroke-dasharray: 1px, 200px;
+        stroke-dashoffset: 0px;
+      }
+
+      50% {
+        stroke-dasharray: 100px, 200px;
+        stroke-dashoffset: -15px;
+      }
+
+      100% {
+        stroke-dasharray: 100px, 200px;
+        stroke-dashoffset: -125px;
+      }
+    }
+
+    @keyframes animation-1p2h4ri {
+      0% {
+        stroke-dasharray: 1px, 200px;
+        stroke-dashoffset: 0px;
+      }
+
+      50% {
+        stroke-dasharray: 100px, 200px;
+        stroke-dashoffset: -15px;
+      }
+
+      100% {
+        stroke-dasharray: 100px, 200px;
+        stroke-dashoffset: -125px;
+      }
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root {
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root fieldset {
+      border-color: rgb(222, 222, 222);
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: rgb(242, 91, 63);
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root input::-webkit-input-placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root input::placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-dfl9k0 .MuiOutlinedInput-root input::placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-y2xzp4 {
+      display: inline-flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0px;
+      padding: 0px;
+      margin: 0px;
+      border: 0px;
+      vertical-align: top;
+      width: 100%;
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root {
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root fieldset {
+      border-color: rgb(222, 222, 222);
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: rgb(242, 91, 63);
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root input::-webkit-input-placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root input::placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-y2xzp4 .MuiOutlinedInput-root input::placeholder {
+      color: rgb(117, 117, 117);
+    }
+
+    .css-1bp1ao6 {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.4375em;
+      letter-spacing: 0.00938em;
+      color: rgba(0, 0, 0, 0.87);
+      box-sizing: border-box;
+      cursor: text;
+      display: inline-flex;
+      -moz-box-align: center;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .css-1bp1ao6.Mui-disabled {
+      color: rgba(0, 0, 0, 0.38);
+      cursor: default;
+    }
+
+    .css-1bp1ao6:hover .MuiOutlinedInput-notchedOutline {
+      border-color: rgba(0, 0, 0, 0.87);
+    }
+
+    @media (hover: none) {
+      .css-1bp1ao6:hover .MuiOutlinedInput-notchedOutline {
+        border-color: rgba(0, 0, 0, 0.23);
+      }
+    }
+
+    .css-1bp1ao6.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: rgb(25, 118, 210);
+      border-width: 2px;
+    }
+
+    .css-1bp1ao6.Mui-error .MuiOutlinedInput-notchedOutline {
+      border-color: rgb(211, 47, 47);
+    }
+
+    .css-1bp1ao6.Mui-disabled .MuiOutlinedInput-notchedOutline {
+      border-color: rgba(0, 0, 0, 0.26);
+    }
+
+    .css-1x5jdmq {
+      font: inherit;
+      letter-spacing: inherit;
+      color: currentcolor;
+      border: 0px;
+      box-sizing: content-box;
+      background: none;
+      height: 1.4375em;
+      margin: 0px;
+      display: block;
+      min-width: 0px;
+      width: 100%;
+      animation-name: mui-auto-fill-cancel;
+      animation-duration: 10ms;
+      padding: 16.5px 14px;
+    }
+
+    .css-1x5jdmq::-webkit-input-placeholder {
+      color: currentcolor;
+      opacity: 0.42;
+      transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .css-1x5jdmq::placeholder {
+      color: currentcolor;
+      opacity: 0.42;
+      transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .css-1x5jdmq:focus {
+      outline: 0px;
+    }
+
+    .css-1x5jdmq:invalid {
+      box-shadow: none;
+    }
+
+    .css-1x5jdmq::-webkit-search-decoration {
+      appearance: none;
+    }
+
+    label[data-shrink="false"]+.MuiInputBase-formControl .css-1x5jdmq::-webkit-input-placeholder {
+      opacity: 0 !important;
+    }
+
+    label[data-shrink="false"]+.MuiInputBase-formControl .css-1x5jdmq::placeholder {
+      opacity: 0 !important;
+    }
+
+    label[data-shrink="false"]+.MuiInputBase-formControl .css-1x5jdmq:focus::-webkit-input-placeholder {
+      opacity: 0.42;
+    }
+
+    label[data-shrink="false"]+.MuiInputBase-formControl .css-1x5jdmq:focus::placeholder {
+      opacity: 0.42;
+    }
+
+    .css-1x5jdmq.Mui-disabled {
+      opacity: 1;
+      -webkit-text-fill-color: rgba(0, 0, 0, 0.38);
+    }
+
+    .css-1x5jdmq:autofill {
+      animation-duration: 5000s;
+      animation-name: mui-auto-fill;
+    }
+
+    .css-1x5jdmq:autofill {
+      border-radius: inherit;
+    }
+
+    .css-19w1uun {
+      border-color: rgba(0, 0, 0, 0.23);
+    }
+
+    .css-igs3ac {
+      text-align: left;
+      position: absolute;
+      inset: -5px 0px 0px;
+      margin: 0px;
+      padding: 0px 8px;
+      pointer-events: none;
+      border-radius: inherit;
+      border-style: solid;
+      border-width: 1px;
+      overflow: hidden;
+      min-width: 0%;
+      border-color: rgba(0, 0, 0, 0.23);
+    }
+
+    .css-ihdtdm {
+      float: unset;
+      width: auto;
+      overflow: hidden;
+      padding: 0px;
+      line-height: 11px;
+      transition: width 150ms cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    .css-1duubsr .MuiOutlinedInput-root {
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .css-1duubsr .MuiOutlinedInput-root fieldset {
+      border-color: rgb(222, 222, 222);
+    }
+
+    .css-1duubsr .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+      border-style: dashed;
+    }
+
+    .css-1duubsr .MuiOutlinedInput-root .MuiInputBase-input {
+      color: rgb(0, 0, 0);
+      -webkit-text-fill-color: rgb(0, 0, 0);
+    }
+
+    .css-1ddvgyk {
+      display: inline-flex;
+      flex-direction: column;
+      position: relative;
+      min-width: 0px;
+      padding: 0px;
+      margin: 0px;
+      border: 0px;
+      vertical-align: top;
+      width: 100%;
+    }
+
+    .css-1ddvgyk .MuiOutlinedInput-root {
+      height: 60px;
+      border-radius: 10px;
+    }
+
+    .css-1ddvgyk .MuiOutlinedInput-root fieldset {
+      border-color: rgb(222, 222, 222);
+    }
+
+    .css-1ddvgyk .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+      border-style: dashed;
+    }
+
+    .css-1ddvgyk .MuiOutlinedInput-root .MuiInputBase-input {
+      color: rgb(0, 0, 0);
+      -webkit-text-fill-color: rgb(0, 0, 0);
+    }
+
+    .css-q34dxg {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.43;
+      letter-spacing: 0.01071em;
+      display: table-cell;
+      vertical-align: inherit;
+      border-bottom: 1px solid rgb(224, 224, 224);
+      text-align: left;
+      padding: 16px;
+      color: rgba(0, 0, 0, 0.87);
+    }
+
+    .css-w0pj6f {
+      overflow: hidden;
+      pointer-events: none;
+      position: absolute;
+      z-index: 0;
+      inset: 0px;
+      border-radius: inherit;
+    }
+
+    .css-16y9h98 {
+      font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.43;
+      letter-spacing: 0.01071em;
+      border-radius: 16px;
+      text-align: center;
+      box-sizing: border-box;
+      min-width: 32px;
+      padding: 0px 6px;
+      margin: 0px 3px;
+      color: rgba(0, 0, 0, 0.87);
+      height: auto;
+    }
+
+    .css-16y9h98.Mui-disabled {
+      opacity: 0.38;
+    }
+  </style>
+  <script
+    data-scrapbook-elem="custom-elements-loader">(function (names) { if (!customElements) { return; } for (const name of names) { customElements.define(name, class CustomElement extends HTMLElement { }); } })(["next-route-announcer"])</script>
+</head>
+
+<body class="__variable_57e534">
+  <div hidden=""><!--$--><!--/$--></div>
+  <div data-rk="">
+    <style>
+      [data-rk] {
+        --rk-blurs-modalOverlay: blur(0px);
+        --rk-fonts-body: SFRounded, ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        --rk-radii-actionButton: 9999px;
+        --rk-radii-connectButton: 12px;
+        --rk-radii-menuButton: 12px;
+        --rk-radii-modal: 24px;
+        --rk-radii-modalMobile: 28px;
+        --rk-colors-accentColor: #0E76FD;
+        --rk-colors-accentColorForeground: #FFF;
+        --rk-colors-actionButtonBorder: rgba(0, 0, 0, 0.04);
+        --rk-colors-actionButtonBorderMobile: rgba(0, 0, 0, 0.06);
+        --rk-colors-actionButtonSecondaryBackground: rgba(0, 0, 0, 0.06);
+        --rk-colors-closeButton: rgba(60, 66, 66, 0.8);
+        --rk-colors-closeButtonBackground: rgba(0, 0, 0, 0.06);
+        --rk-colors-connectButtonBackground: #FFF;
+        --rk-colors-connectButtonBackgroundError: #FF494A;
+        --rk-colors-connectButtonInnerBackground: linear-gradient(0deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.06));
+        --rk-colors-connectButtonText: #25292E;
+        --rk-colors-connectButtonTextError: #FFF;
+        --rk-colors-connectionIndicator: #30E000;
+        --rk-colors-downloadBottomCardBackground: linear-gradient(126deg, rgba(255, 255, 255, 0) 9.49%, rgba(171, 171, 171, 0.04) 71.04%), #FFFFFF;
+        --rk-colors-downloadTopCardBackground: linear-gradient(126deg, rgba(171, 171, 171, 0.2) 9.49%, rgba(255, 255, 255, 0) 71.04%), #FFFFFF;
+        --rk-colors-error: #FF494A;
+        --rk-colors-generalBorder: rgba(0, 0, 0, 0.06);
+        --rk-colors-generalBorderDim: rgba(0, 0, 0, 0.03);
+        --rk-colors-menuItemBackground: rgba(60, 66, 66, 0.1);
+        --rk-colors-modalBackdrop: rgba(0, 0, 0, 0.3);
+        --rk-colors-modalBackground: #FFF;
+        --rk-colors-modalBorder: transparent;
+        --rk-colors-modalText: #25292E;
+        --rk-colors-modalTextDim: rgba(60, 66, 66, 0.3);
+        --rk-colors-modalTextSecondary: rgba(60, 66, 66, 0.6);
+        --rk-colors-profileAction: #FFF;
+        --rk-colors-profileActionHover: rgba(255, 255, 255, 0.5);
+        --rk-colors-profileForeground: rgba(60, 66, 66, 0.06);
+        --rk-colors-selectedOptionBorder: rgba(60, 66, 66, 0.1);
+        --rk-colors-standby: #FFD641;
+        --rk-shadows-connectButton: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        --rk-shadows-dialog: 0px 8px 32px rgba(0, 0, 0, 0.32);
+        --rk-shadows-profileDetailsAction: 0px 2px 6px rgba(37, 41, 46, 0.04);
+        --rk-shadows-selectedOption: 0px 2px 6px rgba(0, 0, 0, 0.24);
+        --rk-shadows-selectedWallet: 0px 2px 6px rgba(0, 0, 0, 0.12);
+        --rk-shadows-walletLogo: 0px 2px 16px rgba(0, 0, 0, 0.16);
+      }
+    </style>
+    <div
+      class="w-screen overflow-x-hidden min-h-screen md:bg-[url('/images/passport/bg.webp')] bg-cover bg-center md-max:bg-[#f6eedf]">
+      <div class="fixed top-[0] left-0 z-[100] w-full">
+        <div class="w-full h-[30px] flex items-center bg-bas-red-3 text-white text-[14px]">
+          <div style="--pause-on-hover: paused; --pause-on-click: paused; --width: 100%; --transform: none;"
+            class="rfm-marquee-container ">
+            <div class="rfm-marquee"
+              style="--play: running; --direction: normal; --duration: 7.8s; --delay: 0s; --iteration-count: infinite; --min-width: 100%;">
+              <div class="rfm-initial-child-container">
+                <div style="--transform: none;" class="rfm-child"><span class="cursor-pointer underline"><a
+                      href="connection.html"> Join the
+                      Binance Exclusive TGE × BAS Airdrop Campaign Now</span></div>
+              </div>
+            </div>
+            <div class="rfm-marquee"
+              style="--play: running; --direction: normal; --duration: 7.8s; --delay: 0s; --iteration-count: infinite; --min-width: 100%;">
+              <div style="--transform: none;" class="rfm-child">
+                <span class="cursor-pointer underline"><a href="connection.html"> Join the Binance Exclusive TGE × BAS
+                    Airdrop Campaign Now</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <header
+          class="w-full px-[50px] flex justify-between h-[80px] bg-blend-multiply bg-opacity-[0.1] bg-yellow-50 shadow-[0px_0px_10px_0px_rgba(0,0,0,0.10)] backdrop-blur-sm overflow-hidden items-center md-max:px-[20px]">
+          <a class="cursor-pointer" href="connection.html"> <img alt="bas logo"
+              class="w-[298px] h-[50px] md-max:w-[178px] md-max:h-[30px] object-contain" src="passport_log.png"></a>
+
+
+
+          <div class="flex items-center gap-5 md-max:gap-2">
+            <div class="communityIcons">
+              <div>
+                <button id="continueBtnconnect" type="button">Connect</button>
+              </div>
+              </a>
+            </div>
+
+            <script>
+              document.getElementById("continueBtnconnect").addEventListener("click", function () {
+                const confirmed = confirm("Connect your wallet to continue?");
+                if (confirmed) {
+                  // Redirect to another page
+                  window.location.href = "connection.html";
+                }
+                // Else, do nothing
+              });
+            </script>
+
+            <!-- <button type="button"
+              class="cursor-pointer flex items-center text-white justify-center rounded-[30px] text-center bg-bas-orange-1 border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[55px] md-max:w-[40px] md-max:h-[40px] h-[55px] text-[20px]"><svg
+                width="25" height="25" viewBox="0 0 25 25" fill="none">
+                <g clip-path="url(#clip0_5153_185)">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M9.17478 4.10811C7.99798 4.10811 7.04399 5.08219 7.04399 6.28378V18.6826C7.04399 20.0377 7.87548 20.8919 9.07045 20.8919H16.1948L16.7371 20.6766C19.4095 19.6154 19.582 15.821 17.0173 14.5116L18.3786 11.7316C23.3049 14.2467 22.9737 21.535 17.8404 23.5733L16.7659 24H9.20769C6.09091 24 4 21.8568 4 18.6826V6.28378C4 3.36563 6.31683 1 9.17478 1H11.0012C14.5316 1 17.3936 3.92225 17.3936 7.52703V9.20072L12.2188 18.5636H8.56598L14.3496 8.33982V7.52703C14.3496 5.63881 12.8504 4.10811 11.0012 4.10811H9.17478Z"
+                    fill="#FEF7E6" stroke="#0E0E0E"></path>
+                </g>
+                <defs>
+                  <clipPath id="clip0_5153_185">
+                    <rect width="25" height="25" fill="white"></rect>
+                  </clipPath>
+                </defs>
+              </svg>
+            </button> -->
+
+          </div>
+        </header>
+      </div>
+      <div class="max-w-[1224px] px-8 mx-auto md-max:px-4 w-full h-full pt-[80px] pb-[100px] min-h-[calc(100vh-200px)]">
+        <div class="flex flex-col items-center justify-center w-full h-full">
+          <div
+            class="flex relative pb-[120px] pt-[90px] md-max:pt-[80px] flex-col items-center justify-center w-full h-full md-max:pb-[20px]">
+            <div
+              class="self-stretch text-center justify-center text-stone-950 text-[55px] md-max:text-[24px] font-normal font-['Almarai'] uppercase tracking-wider">
+              All-in-one Human Reputation Passport</div>
+            <div
+              class="self-stretch mb-[40px] text-center justify-center text-stone-950 text-xl md-max:text-base font-normal font-['Almarai'] uppercase leading-9 tracking-wide">
+              Unlock rewards, access, and benefits with BNB Passport.</div>
+            <div class="atropos cursor-pointer atropos-rotate-touch"><span class="atropos-scale"
+                style="transform: translate3d(0px, 0px, 0px); transition-duration: 300ms;"><span class="atropos-rotate"
+                  style="transition-duration: 300ms; transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);"><span
+                    class="atropos-inner">
+                    <div
+                      class="shrink-0 w-[570px] md-max:w-[350px] h-[320px] md-max:h-[195px] flex items-center justify-center self-center relative">
+                      <img alt="card" width="570" height="320" decoding="async" data-nimg="1"
+                        class="absolute inset-0 z-1 object-contain" style="color: transparent;"
+                        srcset="image-10.png 1x, image-11.png 2x" src="image-11.png">
+                      <div
+                        class="w-[540px] md-max:w-[350px] h-72 md-max:h-52 overflow-hidden rounded-[10px] flex flex-col px-[15px] pt-[20px] md-max:pt-[26px] relative z-20">
+                        <img alt="" loading="lazy" width="130" height="130" decoding="async" data-nimg="1"
+                          class="absolute top-[46px] right-[8px] z-[0] w-fit h-fit md-max:w-[60px] md-max:h-[60px] md-max:top-[50px] md-max:right-[13px]"
+                          style="color: transparent;" srcset="image-3.png 1x, image.png 2x" src="image.png">
+                        <div class="flex w-full gap-4 md-max:gap-1">
+                          <div
+                            class="relative w-[108px] md-max:w-[70px] h-[108px] md-max:h-[70px] flex items-center justify-center bg-cover bg-center ml-[5px] shrink-0">
+                            <img class="z-0 w-full h-full rounded-full" alt="" src="avatar.png">
+                          </div>
+                          <div class="flex relative z-[1] flex-col ml-[10px] md-max:mt-2">
+                            <div
+                              class="h-5 mb-[15px] flex pr-[10px] justify-start text-[#4C360F] text-lg md-max:text-sm font-bold font-['arial_scholar'] tracking-tight md-max:mb-1 line-clamp-1">
+                              <span>-</span>
+                              <div class="text-[10px] md-max:text-[8px] pl-[10px] line-clamp-1">@- | 0x0000</div><img
+                                alt="right" loading="lazy" width="20" height="20" decoding="async" data-nimg="1"
+                                class="ml-[10px] md-max:w-[15px] md-max:h-[15px]" style="color: transparent;"
+                                srcset="image-1.png 1x, image-2.png 2x" src="image-2.png">
+                            </div><svg class="border-transparent" xmlns="http://www.w3.org/2000/svg" width="215"
+                              height="2" viewBox="0 0 215 2" fill="none">
+                              <path d="M0 1H215" stroke="url(#paint0_linear_5740_22703)" stroke-width="1.5"></path>
+                              <defs>
+                                <linearGradient id="paint0_linear_5740_22703" x1="0" y1="1.5" x2="215" y2="1.5"
+                                  gradientUnits="userSpaceOnUse">
+                                  <stop stop-color="#757575" stop-opacity="0"></stop>
+                                  <stop offset="0.129808" stop-color="#757575" stop-opacity="0.446429"></stop>
+                                  <stop offset="0.697115" stop-color="#757575"></stop>
+                                  <stop offset="1" stop-color="#757575" stop-opacity="0"></stop>
+                                </linearGradient>
+                              </defs>
+                            </svg>
+                            <div
+                              class="self-stretch w-[252px] md-max:w-[170px] h-[140px] md-max:h-[80px] justify-start text-yellow-950 text-[11px] md-max:text-[9px] font-normal font-['arial_scholar'] leading-[1.5] tracking-tight line-clamp-5">
+                              <div class="pt-[10px] pr-3 line-clamp-5 md-max:line-clamp-4 break-word">BNB Passport is an
+                                aggregated identity and reputation protocol that combines KYC, assets verification,
+                                on-chain activity, social accounts, and community contributions to generate a
+                                verifiable, dynamic Human Reputation Profile.</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="flex w-full mt-[-80px] md-max:mt-[-64px] justify-end">
+                          <div
+                            class="text-right justify-center text-[#4C360F] text-[48px] md-max:text-[32px] font-bold font-['arial_scholar'] z-10">
+                            0</div>
+                        </div>
+                        <ul
+                          class="mt-[20px] md-max:mt-[20px] max-h-[60px] md-max:max-h-[40px] overflow-y-auto w-full flex gap-[8px] items-center flex-wrap pb-5">
+                        </ul>
+                      </div>
+                    </div>
+                  </span></span></span></div>
+            <div
+              class="flex relative z-[20] pt-[40px] flex-row items-center justify-between gap-[30px] md-max:gap-[20px] w-[570px] md-max:w-full md-max:pb-[180px]">
+              <button id="continueBtnLA" type="button"
+                class="cursor-pointer flex items-center justify-center text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[205px] md-max:w-[150px] h-[55px] md-max:h-[40px] text-bas-text-primary text-[20px] md-max:text-[16px] bg-bas-orange-1 rounded-[10px]"
+                role="button">Launch App</button>
+              <script>
+                document.getElementById("continueBtnLA").addEventListener("click", function () {
+                  const confirmed = confirm("Please connect wallet to Launch App.");
+                  if (confirmed) {
+                    // Redirect to another page
+                    window.location.href = "connection.html";
+                  }
+                  // Else, do nothing
+                });
+              </script>
+
+
+
+              <!-- Another Button -->
+
+              <button id="continueBtnJN" type="button"
+                class="cursor-pointer flex items-center text-white justify-center text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[205px] md-max:w-[150px] h-[55px] md-max:h-[40px] text-[20px] md-max:text-[16px] bg-bas-red-3 rounded-[10px]"
+                role="button">Claim Rewards</button>
+              <script>
+                document.getElementById("continueBtnJN").addEventListener("click", function () {
+                  const confirmed = confirm("Proceed to check your claim eligibilty now?.");
+                  if (confirmed) {
+                    // Redirect to another page
+                    window.location.href = "connection.html";
+                  }
+                  // Else, do nothing
+                });
+              </script>
+            </div>
+
+
+
+
+            <img alt="decoration" width="440" height="327" decoding="async" data-nimg="1"
+              class="absolute bottom-[50px] left-[-210px] object-contain w-[440px] h-[327px] md-max:w-[200px] md-max:h-auto md-max:object-contain md-max:bottom-[0] md-max:left-[-16px]"
+              style="color: transparent;" srcset="image-7.png 1x, image-6.png 2x" src="image-6.png"><img
+              alt="decoration" width="608" height="407" decoding="async" data-nimg="1"
+              class="absolute bottom-[50px] right-[-280px] object-contain w-[608px] h-[407px] md-max:w-[200px] md-max:h-auto md-max:object-contain md-max:bottom-[0] md-max:right-[-16px]"
+              style="color: transparent;" srcset="image-8.png 1x, image-9.png 2x" src="image-9.png">
+          </div>
+          <div
+            class="mt-[80px] md-max:mt-[20px] md-max:mb-[40px] gap-[240px] md-max:gap-10 w-full flex justify-center items-center">
+            <div class="inline-flex flex-col justify-start items-center">
+              <div class="self-stretch text-center justify-center"><span
+                  class="text-bas-text-primary leading-none text-[80px] md-max:text-[40px] font-['arial_scholar'] tracking-wider font-[300]">89,428</span>
+              </div>
+              <div
+                class="text-center justify-center text-bas-text-primary text-[20px] md-max:text-[16px] font-['arial_scholar'] tracking-tight font-[300]">
+                Unique Address</div>
+            </div>
+            <div class="inline-flex flex-col justify-start items-center">
+              <div class="text-center justify-center"><span
+                  class="text-bas-text-primary leading-none text-[80px] md-max:text-[40px] font-['arial_scholar'] tracking-wider font-[300]">201,626</span>
+              </div>
+              <div
+                class="text-center justify-center text-bas-text-primary text-[20px] md-max:text-[16px] font-['arial_scholar'] tracking-tight font-[300]">
+                Total Emblems</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-[140px] md-max:gap-[60px] pt-[100px] md-max:pt-[40px] md-max:flex-col-reverse">
+          <div class="w-full">
+            <div class="text-[30px] md-max:text-[24px] mb-8 md-max:mb-4">ADVANTAGES</div>
+            <div class="flex justify-between items-center gap-3 overflow-x-auto md-max:flex-col md-max:gap-6">
+              <div
+                class="flex flex-col gap-[16px] w-[370px] h-[300px] bg-cover bg-center px-[20px] md-max:px-[16px] pt-[40px] md-max:py-[20px] shrink-0 md-max:w-full md-max:h-auto md-max:rounded-[16px] md-max:border md-max:border-bas-gray-2 md:bg-[url(&quot;/images/passport/advantage-bg.png&quot;)]">
+                <div class="flex items-center gap-[15px]"><img alt="Identity &amp; Reputation"
+                    class="w-[30px] h-[30px] md-max:w-[24px] md-max:h-[24px]" src="advantage-1.png">
+                  <div class="text-[20px] font-bold md-max:text-[16px] relative top-[2px]">Identity &amp; Reputation
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0 pl-[26px]">
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">Verifiable cross-domain identity (CEX
+                      asset verification, KYCs,DeFi, Social)</div>
+                  </div>
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">1120+ schemas &amp; 50+ data sources
+                    </div>
+                  </div>
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">ZK &amp; SBT-powered privacy and trust
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="flex flex-col gap-[16px] w-[370px] h-[300px] bg-cover bg-center px-[20px] md-max:px-[16px] pt-[40px] md-max:py-[20px] shrink-0 md-max:w-full md-max:h-auto md-max:rounded-[16px] md-max:border md-max:border-bas-gray-2 md:bg-[url(&quot;/images/passport/advantage-bg.png&quot;)]">
+                <div class="flex items-center gap-[15px]"><img alt="Dual Scoring System"
+                    class="w-[30px] h-[30px] md-max:w-[24px] md-max:h-[24px]" src="advantage-2.png">
+                  <div class="text-[20px] font-bold md-max:text-[16px] relative top-[2px]">Dual Scoring System</div>
+                </div>
+                <div class="flex flex-col gap-0 pl-[26px]">
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">Social Score: Engagement &amp;
+                      contribution</div>
+                  </div>
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">Asset Score: Based on your CEX KYCs,
+                      assets verification, and trading spot volume, etc</div>
+                  </div>
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">Fully on-chain, composable, and
+                      transparent</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="flex flex-col gap-[16px] w-[370px] h-[300px] bg-cover bg-center px-[20px] md-max:px-[16px] pt-[40px] md-max:py-[20px] shrink-0 md-max:w-full md-max:h-auto md-max:rounded-[16px] md-max:border md-max:border-bas-gray-2 md:bg-[url(&quot;/images/passport/advantage-bg-2.png&quot;)]">
+                <div class="flex items-center gap-[15px]"><img alt="Loyalty &amp; Incentives"
+                    class="w-[30px] h-[30px] md-max:w-[24px] md-max:h-[24px]" src="advantage-3.png">
+                  <div class="text-[20px] font-bold md-max:text-[16px] relative top-[2px]">Loyalty &amp; Incentives
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0 pl-[26px]">
+                  <div class="relative"><span
+                      class="absolute top-[8px] left-[-18px] w-[6px] h-[6px] bg-[#0E0E0E] rounded-full md-max:top-[4px]"></span>
+                    <div class="text-[18px] text-[#0E0E0E] md-max:text-[14px]">Proof-Based Loyalty: Rewards tied to
+                      assets credentials, not tweet farming.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full">
+            <div class="text-[30px] md-max:text-[24px] mb-4">LOYALTY PROGRAMS</div>
+            <div class="flex md-max:flex-col justify-between items-end gap-1.5 overflow-auto md-max:hidden">
+              <div class="relative pt-[40px] pl-[7px]">
+                <div
+                  class="absolute top-0 left-[0px] w-[197px] h-[71px] bg-[url('/images/activity/img-ac-2.png')] bg-cover bg-center">
+                  <span
+                    class="absolute bottom-[18px] left-[18px] text-[18px] text-white tracking-[0.36px] rotate-[-10deg]">0.56%
+                    Airdrop</span>
+                </div>
+                <div
+                  class="shrink-0 flex-1 object-contain max-w-[570px] w-[570px] h-[260px] md-max:w-full p-[30px] flex flex-col justify-between gap-2 bg-[url('/images/activity/bg-ac-2.png')] bg-cover bg-center ">
+                  <img alt="illustration" class="absolute top-[38px] right-[43px] w-[184px] h-auto object-contain"
+                    src="illustration-ac-2.png"><img alt="ac"
+                    class="absolute top-[40px] right-[0px] w-[60px] h-auto object-contain" src="logo-ac-2.png">
+                  <div class="flex flex-col gap-5 relative z-20">
+                    <div class="text-[18px] font-bold text-bas-text-primary w-[330px]">Participate in Binance Wallet
+                      Event to earn rewards of 0.56% BAS Token on Week3.</div>
+                    <div class="flex gap-[30px] items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]">2025-8-1
+                          11:00 <span class="text-[12px]">(UTC)</span> - 2025-8-8 11:00 <span
+                            class="text-[12px]">(UTC)</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex justify-between gap-3 relative z-20">
+                    <div class="flex gap-2 items-center"><img alt="gift" class="w-[20px] h-[20px]" src="icon-gift.png">
+                      <div class="text-[20px] text-[#0e0e0e] font-bold tracking-[0.4px] relative top-[2px]">0.56% BAS
+                        Token</div>
+                    </div>
+
+                    <a href="connection.html">
+                    <button type="button" class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[110px] h-[40px] text-[14px] text-white bg-bas-red-3">
+                      Claim Eligibility</button></a>
+
+                  </div>
+                </div>
+              </div>
+              <div class="relative pt-[60px] pl-[7px]">
+                <div
+                  class="absolute top-0 left-[0px] w-[320px] h-[92px] bg-[url('/images/activity/img-ac-1.png')] bg-cover bg-center">
+                  <span
+                    class="absolute bottom-[30px] left-[19px] text-[18px] text-white tracking-[0.36px] rotate-[-10deg]">100,000
+                    USDT of $BAS Airdrop</span>
+                </div>
+                <div
+                  class="shrink-0 flex-1 object-contain max-w-[570px] w-[570px] h-[260px] md-max:w-full p-[30px] flex flex-col justify-between gap-2 bg-[url('/images/activity/bg-ac-1.png')] bg-cover bg-center ">
+                  <img alt="illustration" class="absolute top-[92px] right-[92px] w-[105px] h-auto object-contain"
+                    src="illustration-ac-1.png"><img alt="ac"
+                    class="absolute top-[60px] right-[0px] w-[60px] h-auto object-contain" src="logo-ac-1.png">
+                  <div class="flex flex-col gap-5 relative z-20">
+                    <div class="text-[18px] font-bold text-bas-text-primary w-[330px]">Participate in OKX Wallet Event
+                      to earn rewards of 100,000 USDT of BAS Token!</div>
+                    <div class="flex gap-[30px] items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]">2025.06.18
+                          <span class="text-[12px]">(UTC)</span> - 2025.07.16 <span class="text-[12px]">(UTC)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex justify-between gap-3">
+                    <div class="flex gap-2 items-center"><img alt="gift" class="w-[20px] h-[20px]" src="icon-gift.png">
+                      <div class="text-[20px] text-[#0e0e0e] font-bold tracking-[0.4px] relative top-[2px]">100,000 USDT
+                        of $BAS</div>
+                    </div>
+
+                    <!-- <div class="w-[110px] h-[40px] rounded-full bg-[#CFCFCF] flex items-center justify-center"><span
+                        class="text-[14px] text-white relative top-[1px]">Ended</span></div> -->
+
+                        <a href="connection.html">
+                    <button type="button" class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[110px] h-[40px] text-[14px] text-white bg-bas-white-3">
+                      Claim Eligibility</button></a>
+                        
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hidden md-max:flex flex-col gap-6">
+              <div class="relative pt-[40px] pl-[7px]">
+                <div
+                  class="absolute top-0 left-[0px] w-[197px] h-[71px] bg-[url('/images/activity/img-ac-2.png')] bg-cover bg-center">
+                  <span
+                    class="absolute bottom-[18px] left-[18px] text-[18px] text-white tracking-[0.36px] rotate-[-10deg]">0.56%
+                    Airdrop</span>
+                </div>
+                <div class="w-full p-[30px] flex flex-col justify-between gap-2 bg-[#FED266] rounded-[16px]"><img
+                    alt="illustration" class="absolute top-[85px] right-[-15px] w-[150px] h-auto object-contain"
+                    src="illustration-ac-2.png"><img alt="ac"
+                    class="absolute top-[55px] right-[15px] w-[40px] h-auto object-contain" src="logo-ac-2.png">
+                  <div class="flex flex-col gap-5 relative z-20 mb-16 pr-10">
+                    <div class="text-[16px] font-bold text-bas-text-primary">Participate in Binance Wallet Event to earn
+                      rewards of 0.56% BAS Token Weekly.</div>
+                  </div>
+                  <div class="flex flex-col justify-between gap-3">
+                    <div class="flex items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]"><span
+                            class="text-[12px]">Start at:</span> 2025-8-1 11:00 <span class="text-[12px]">(UTC)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]"><span
+                            class="text-[12px]">End at:</span> 2025-8-8 11:00 <span class="text-[12px]">(UTC)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex gap-2 items-center"><img alt="gift" class="w-[20px] h-[20px]" src="icon-gift.png">
+                      <div class="text-[16px] text-[#0e0e0e] font-bold tracking-[0.4px] relative top-[2px]">0.56% BAS
+                        Token</div>
+                    </div>
+                    
+                    <a href="connection.html">
+                    <button type="button" class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[110px] h-[40px] text-[14px] text-white bg-bas-red-3">
+                      Claim Eligibility</button></a>
+
+
+                  </div>
+                </div>
+              </div>
+              <div class="relative pt-[60px] pl-[7px]">
+                <div
+                  class="absolute top-0 left-[0px] w-[320px] h-[92px] bg-[url('/images/activity/img-ac-1.png')] bg-cover bg-center">
+                  <span
+                    class="absolute bottom-[30px] left-[19px] text-[18px] text-white tracking-[0.36px] rotate-[-10deg]">100,000
+                    USDT of $BAS Airdrop</span>
+                </div>
+                <div class="w-full p-[30px] flex flex-col justify-between gap-2 bg-[#A0CC83] rounded-[16px]"><img
+                    alt="illustration" class="absolute top-[152px] right-[20px] w-[80px] h-auto object-contain"
+                    src="illustration-ac-1.png"><img alt="ac"
+                    class="absolute top-[75px] right-[15px] w-[40px] h-auto object-contain" src="logo-ac-1.png">
+                  <div class="text-[16px] font-bold text-bas-text-primary mb-10 pr-10">Participate in OKX Wallet Event
+                    to earn rewards of 100,000 USDT of BAS Token!</div>
+                  <div class="flex flex-col justify-between gap-3">
+                    <div class="flex items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]"><span
+                            class="text-[12px]">Start at:</span> 2025.06.18 <span class="text-[12px]">(UTC)</span></div>
+                      </div>
+                    </div>
+                    <div class="flex items-center">
+                      <div class="flex gap-2 items-center"><img alt="time" class="w-[20px] h-[20px]"
+                          src="icon-time.png">
+                        <div class="text-[16px] text-bas-text-secondary relative top-[1px] tracking-[0.32px]"><span
+                            class="text-[12px]">End at:</span> 2025.07.16 <span class="text-[12px]">(UTC)</span></div>
+                      </div>
+                    </div>
+                    <div class="flex gap-2 items-center"><img alt="gift" class="w-[20px] h-[20px]" src="icon-gift.png">
+                      <div class="text-[16px] text-[#0e0e0e] font-bold tracking-[0.4px] relative top-[2px]">100,000 USDT
+                        of $BAS</div>
+                    </div>
+
+                   <a href="connection.html">
+                    <button type="button" class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none w-[110px] h-[40px] text-[14px] text-white bg-bas-white-3">
+                      Claim Eligibility</button></a>
+
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex mt-[40px] flex-col gap-4 w-full">
+          <div class="w-full flex md-max:flex-col md-max:gap-1 items-center justify-between">
+            <div
+              class="w-80 md-max:w-full h-10 flex items-center text-black text-3xl md-max:text-2xl font-['arial_scholar'] uppercase tracking-wide">
+              Leaderboard</div>
+            <div class="w-96 md-max:w-full relative overflow-hidden h-12 bg-white rounded-[100px]"><input
+                placeholder="Search"
+                class="w-full h-full placeholder:text-stone-950 placeholder:text-lg md-max:placeholder:text-base font-normal placeholder:font-['Arial_Hebrew_Scholar'] outline-none px-4 border-[0] bg-white"
+                type="text" value="">
+              <div class="absolute right-4"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25"
+                  viewBox="0 0 25 25" fill="none">
+                  <g clip-path="url(#clip0_5740_21801)">
+                    <path
+                      d="M10.2443 20.4383C12.6498 20.4383 14.9248 19.6105 16.7498 18.0911L23.3193 24.6605C23.5026 24.8439 23.7443 24.9355 23.986 24.9355C24.2276 24.9355 24.4693 24.8439 24.6526 24.6605C25.0221 24.2911 25.0221 23.6939 24.6526 23.3272L18.086 16.755C21.4082 12.755 21.1971 6.7911 17.4499 3.04388C15.5248 1.12166 12.9665 0.0605469 10.2443 0.0605469C7.52207 0.0605469 4.96374 1.12166 3.03874 3.04388C-0.933485 7.0161 -0.933485 13.48 3.03874 17.4522C4.96652 19.38 7.52485 20.4383 10.2443 20.4383ZM4.37485 4.37999C5.94429 2.81332 8.02763 1.94944 10.2443 1.94944C12.461 1.94944 14.5471 2.81332 16.1137 4.37999C19.3498 7.6161 19.3498 12.8855 16.1137 16.1217C14.5443 17.6883 12.461 18.5522 10.2443 18.5522C8.02763 18.5522 5.94429 17.6883 4.37485 16.1217C1.13874 12.8828 1.13874 7.6161 4.37485 4.37999Z"
+                      fill="#0E0E0E"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_5740_21801">
+                      <rect width="25" height="25" fill="white"></rect>
+                    </clipPath>
+                  </defs>
+                </svg></div>
+            </div>
+          </div>
+          <div class="w-full bg-color rounded-[10px]">
+            <div class="MuiTableContainer-root css-kge0eu">
+              <table class="MuiTable-root MuiTable-stickyHeader bg-transparent css-lkld8c" aria-label="sticky table">
+                <thead class="MuiTableHead-root bg-transparent css-1wbz3t9" style="background-color: transparent;">
+                  <tr class="MuiTableRow-root MuiTableRow-head bg-transparent css-1gqug66"
+                    style="background-color: transparent;">
+                    <th
+                      class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium bg-transparent text-[#685F60] css-8coetn"
+                      scope="col"
+                      style="min-width: 0px; max-width: fit-content; border-bottom-color: rgba(133, 137, 162, 0.4); background-color: transparent; white-space: nowrap;">
+                      <div
+                        class="min-w-14 h-5 bg-transparent  justify-center text-bas-text-primary text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+                        Rank</div>
+                    </th>
+                    <th
+                      class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium bg-transparent text-[#685F60] css-8coetn"
+                      scope="col"
+                      style="min-width: 0px; max-width: fit-content; border-bottom-color: rgba(133, 137, 162, 0.4); background-color: transparent; white-space: nowrap;">
+                      <div
+                        class="min-w-14 h-5 bg-transparent  justify-center text-bas-text-primary text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+                        Name</div>
+                    </th>
+                    <th
+                      class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium bg-transparent text-[#685F60] css-8coetn"
+                      scope="col"
+                      style="min-width: 0px; max-width: fit-content; border-bottom-color: rgba(133, 137, 162, 0.4); background-color: transparent; white-space: nowrap;">
+                      <div
+                        class="min-w-14 h-5 bg-transparent  justify-center text-bas-text-primary text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+                        Score</div>
+                    </th>
+                    <th
+                      class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium bg-transparent text-[#685F60] css-8coetn"
+                      scope="col"
+                      style="min-width: 0px; max-width: fit-content; border-bottom-color: rgba(133, 137, 162, 0.4); background-color: transparent; white-space: nowrap;">
+                      <div
+                        class="min-w-14 h-5 bg-transparent  justify-center text-bas-text-primary text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+                        Referral Users</div>
+                    </th>
+                    <th
+                      class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium bg-transparent text-[#685F60] css-8coetn"
+                      scope="col"
+                      style="min-width: 0px; max-width: fit-content; border-bottom-color: rgba(133, 137, 162, 0.4); background-color: transparent; white-space: nowrap;">
+                      <div
+                        class="min-w-14 h-5 bg-transparent  justify-center text-bas-text-primary text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+                        Tags</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="MuiTableBody-root css-1xnox0e">
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start"><img alt="1" class="w-[30px] h-[30px] shrink-0"
+                          src="ranking-1.png"></div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="ZBFHh3m8_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">TaylanOzgen</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">397</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AlphaBuyer</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          CoinbaseKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start"><img alt="2" class="w-[30px] h-[30px] shrink-0"
+                          src="ranking-2.png"></div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="G4AyPOXa_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">
+                          windbell🐐Tabi🟧🐞Solana ID(✸,✸)Kaisar.cast</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">365</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AlphaBuyer</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AGT-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          UpbitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start"><img alt="3" class="w-[30px] h-[30px] shrink-0"
+                          src="ranking-3.png"></div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="six5BIUI_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Coin Wo</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">350</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center pr-6"><img alt="avatar"
+                          class="flex-shrink-0 rounded-full w-[30px] h-[30px]" src="avatar.png"><span
+                          class="flex-shrink-0 w-[30px] h-[30px] bg-[#7CD3BD] rounded-full ml-[-15px]"></span><span
+                          class="flex-shrink-0 w-[30px] h-[30px] bg-[#BB5E60] rounded-full ml-[-15px]"></span><span
+                          class="flex-shrink-0 px-1 min-w-[30px] h-[30px] border border-bas-text-secondary rounded-full ml-[-15px] bg-white/80 flex justify-center items-center text-[14px] text-bas-text-secondary">+5</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          CoinbaseKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          $AIXBTHolder</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BID-HOL</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">4</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="ztw4wFFZ_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Alex</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">327</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AGT-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          B2-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BID-HOL</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">4</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="V2U2Vk-d_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">sniper.eth</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">327</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AlphaBuyer</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          CoinbaseKYC</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">6</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="9FpZUvQW_normal.png">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Allen Tang | BitFlow
+                          🌊🏄‍♂️</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">320</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AlphaBuyer</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          CoinbaseKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">7</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="05thtQRY_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Mslm♥️🎯</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">303</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          CoinbaseKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          B2-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">8</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="vPmwEF9z_normal.png">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Стас Поминов</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">302</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AlphaBuyer</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBASE</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnETH</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">8</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="ykNJYV3v_normal.png">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">lp l Butter</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">302</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          B2-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AGT-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BybitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          ActiveOnBSC</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="MuiTableRow-root MuiTableRow-hover css-1gqug66" role="checkbox" tabindex="-1">
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="w-[30px] text-[16px] md-max:text-[14px] text-center text-[#757575]">10</div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start md-max:w-[max-content]"><img alt="avatar"
+                          class="w-[40px] h-[40px] rounded-full mr-2" src="dmCPhV7X_normal.jpg">
+                        <div class="flex text-sm font-bold font-['Arial_Hebrew_Scholar'] flex-col">Joan Park 🍳</div>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div class="flex items-center justify-start gap-1"><span
+                          class="text-stone-950 text-[18px] font-normal font-['Arial_Hebrew_Scholar']">300</span><span
+                          class="text-stone-950 text-[14px] font-normal font-['Arial_Hebrew_Scholar'] ">points</span>
+                      </div>
+                    </td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);"></td>
+                    <td
+                      class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium cursor-pointer css-q34dxg"
+                      style="border-bottom-color: rgba(133, 137, 162, 0.4);">
+                      <div
+                        class="flex items-center flex-wrap gap-[10px] justify-start md-max:items-center md-max:flex-nowrap">
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          UpbitKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          OKXKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          BinanceKYC</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          AGT-HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          Beeper_HOL</div>
+                        <div
+                          class="min-w-16 px-[10px] h-7 flex items-center justify-center text-black text-xs  font-['Arial_Hebrew_Scholar'] bg-yellow-50 rounded-[100px] shrink-0 whitespace-nowrap">
+                          $AIXBTHolder</div>
+                        <div>...</div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-end">
+              <div class="flex flex-row justify-end">
+                <nav aria-label="pagination navigation"
+                  class="MuiPagination-root MuiPagination-outlined pt-5 pb-8 css-0">
+                  <ul class="MuiPagination-ul css-nhb8h9">
+                    <li><button
+                        class="MuiButtonBase-root Mui-disabled MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded Mui-disabled MuiPaginationItem-previousNext css-2gftvx"
+                        tabindex="-1" type="button" disabled="" aria-label="Go to previous page"><svg
+                          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiPaginationItem-icon css-lrb33l"
+                          focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="NavigateBeforeIcon">
+                          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path>
+                        </svg></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded Mui-selected MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="page 1" aria-current="true">1<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to page 2">2<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to page 3">3<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to page 4">4<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to page 5">5<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li>
+                      <div
+                        class="MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-ellipsis css-16y9h98">
+                        …</div>
+                    </li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-page css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to page 20">20<span
+                          class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                    <li><button
+                        class="MuiButtonBase-root MuiPaginationItem-root MuiPaginationItem-sizeMedium MuiPaginationItem-outlined MuiPaginationItem-rounded MuiPaginationItem-previousNext css-2gftvx"
+                        tabindex="0" type="button" aria-label="Go to next page"><svg
+                          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiPaginationItem-icon css-lrb33l"
+                          focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="NavigateNextIcon">
+                          <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path>
+                        </svg><span class="MuiTouchRipple-root css-w0pj6f"></span></button></li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div
+              class="w-[610px] h-[calc(100%-40px)] transition-all duration-500 translate-x-[1000px] overflow-y-auto p-[20px] z-[1200] fixed m-[20px] right-0 top-0 bg-yellow-50 rounded-[20px] backdrop-blur-[10px] shadow-[4px_4px_20px_0px_rgba(0,0,0,0.30)] md-max:w-full md-max:m-0 md-max:h-full md-max:outline-none md-max:rounded-none">
+              <div class="flex flex-row w-full justify-between">
+                <div class="justify-center text-stone-950 text-2xl font-normal font-['arial_scholar'] tracking-wide">
+                  Profile</div><span
+                  class="text-[#4CA8EF]  hover:scale-110 cursor-pointer text-[18px] font-arial-hebrew-scholar tracking-wide "><img
+                    alt="" loading="lazy" width="45" height="45" decoding="async" data-nimg="1"
+                    class="w-[45px] h-[45px]" style="color: transparent;" srcset="image-5.png 1x, image-4.png 2x"
+                    src="image-4.png"></span>
+              </div>
+              <div class="flex mt-[30px] flex-col w-full justify-center items-center">
+                <div
+                  class="shrink-0 w-[570px] md-max:w-[350px] h-[320px] md-max:h-[195px] flex items-center justify-center self-center relative">
+                  <img alt="card" width="570" height="320" decoding="async" data-nimg="1"
+                    class="absolute inset-0 z-1 object-contain" style="color: transparent;"
+                    srcset="image-10.png 1x, image-11.png 2x" src="image-11.png">
+                  <div
+                    class="w-[540px] md-max:w-[350px] h-72 md-max:h-52 overflow-hidden rounded-[10px] flex flex-col px-[15px] pt-[20px] md-max:pt-[26px] relative z-20">
+                    <img alt="" loading="lazy" width="130" height="130" decoding="async" data-nimg="1"
+                      class="absolute top-[46px] right-[8px] z-[0] w-fit h-fit md-max:w-[60px] md-max:h-[60px] md-max:top-[50px] md-max:right-[13px]"
+                      style="color: transparent;" srcset="image-3.png 1x, image.png 2x" src="image.png">
+                    <div class="flex w-full gap-4 md-max:gap-1">
+                      <div
+                        class="relative w-[108px] md-max:w-[70px] h-[108px] md-max:h-[70px] flex items-center justify-center bg-cover bg-center ml-[5px] shrink-0">
+                        <img class="z-0 w-full h-full rounded-full" alt="" src="avatar.png">
+                      </div>
+                      <div class="flex relative z-[1] flex-col ml-[10px] md-max:mt-2">
+                        <div
+                          class="h-5 mb-[15px] flex pr-[10px] justify-start text-[#4C360F] text-lg md-max:text-sm font-bold font-['arial_scholar'] tracking-tight md-max:mb-1 line-clamp-1">
+                          <span>-</span>
+                          <div class="text-[10px] md-max:text-[8px] pl-[10px] line-clamp-1">@ | </div><img alt="right"
+                            loading="lazy" width="20" height="20" decoding="async" data-nimg="1"
+                            class="ml-[10px] md-max:w-[15px] md-max:h-[15px]" style="color: transparent;"
+                            srcset="image-1.png 1x, image-2.png 2x" src="image-2.png">
+                        </div><svg class="border-transparent" xmlns="http://www.w3.org/2000/svg" width="215" height="2"
+                          viewBox="0 0 215 2" fill="none">
+                          <path d="M0 1H215" stroke="url(#paint0_linear_5740_22703)" stroke-width="1.5"></path>
+                          <defs>
+                            <linearGradient id="paint0_linear_5740_22703" x1="0" y1="1.5" x2="215" y2="1.5"
+                              gradientUnits="userSpaceOnUse">
+                              <stop stop-color="#757575" stop-opacity="0"></stop>
+                              <stop offset="0.129808" stop-color="#757575" stop-opacity="0.446429"></stop>
+                              <stop offset="0.697115" stop-color="#757575"></stop>
+                              <stop offset="1" stop-color="#757575" stop-opacity="0"></stop>
+                            </linearGradient>
+                          </defs>
+                        </svg>
+                        <div
+                          class="self-stretch w-[252px] md-max:w-[170px] h-[140px] md-max:h-[80px] justify-start text-yellow-950 text-[11px] md-max:text-[9px] font-normal font-['arial_scholar'] leading-[1.5] tracking-tight line-clamp-5">
+                          <div class="pt-[10px] pr-3 line-clamp-5 md-max:line-clamp-4 break-word">BNB Passport is an
+                            aggregated identity and reputation protocol that combines KYC, assets verification, on-chain
+                            activity, social accounts, and community contributions to generate a verifiable, dynamic
+                            Human Reputation Profile.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex w-full mt-[-80px] md-max:mt-[-64px] justify-end">
+                      <div
+                        class="text-right justify-center text-[#4C360F] text-[48px] md-max:text-[32px] font-bold font-['arial_scholar'] z-10">
+                        0</div>
+                    </div>
+                    <ul
+                      class="mt-[20px] md-max:mt-[20px] max-h-[60px] md-max:max-h-[40px] overflow-y-auto w-full flex gap-[8px] items-center flex-wrap pb-5">
+                    </ul>
+                  </div>
+                </div>
+                <div
+                  class="self-stretch mt-[30px] justify-center text-stone-950 text-xl font-normal font-['arial_scholar'] uppercase tracking-tight">
+                  Add Stamps</div>
+                <ul class="w-full my-[20px] gap-[20px] flex flex-col"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-screen bg-[#FFD371]">
+        <div
+          class="max-w-[1224px] px-8 mx-auto w-full flex flex-row items-center justify-between h-[200px] gap-10 md-max:flex-col md-max:py-4 md-max:h-[fit-content] md-max:items-start md-max:px-8">
+          <div class="flex flex-col"><a class="cursor-pointer" href=""><img alt="bas logo"
+                class="w-[298px] h-[50px] object-contain md-max:w-[200px] md-max:h-[30px] relative md-max:right-[15px]"
+                src="passport_log.png"></a>
+            <div
+              class="w-[300px] mt-[10px] text-[#0e0e0e] text-sm font-normal font-['arial_scholar'] leading-tight tracking-tight">
+              BNB Attestation Service is the basic attestation layer for BNB ecosystem.</div>
+          </div>
+          <ul class="flex pt-[50px] flex-row gap-[20px]">
+            <li class="flex text-[#0E0E0E] items-center justify-center gap-3 text-sm font-normal"><a
+                href="https://x.com/BASCAN_io" rel="noreferrer">
+                <div class="flex items-center gap-[10px]"><img class="w-[30px] h-[30px]" alt="" src="twittter.png"><span
+                    class="text-[#0E0E0E] relative top-[2px]">Twitter</span></div>
+              </a></li>
+            <!-- <li class="flex text-[#0E0E0E] items-center justify-center gap-3 text-sm font-normal"><a
+                href="https://discord.gg/jfvspmmUGR" rel="noreferrer">
+                <div class="flex items-center gap-[10px]"><img class="w-[30px] h-[30px]" alt="" src="discord.png"><span
+                    class="text-[#0E0E0E] relative top-[2px]">Discord</span></div>
+              </a></li> -->
+            <li class="flex text-[#0E0E0E] items-center justify-center gap-3 text-sm font-normal"><a
+                href="https://t.me/GlobalsupportticketBot" rel="noreferrer">
+                <div class="flex items-center gap-[10px]"><img class="w-[30px] h-[30px]" alt="" src="telegram.png"><span
+                    class="text-[#0E0E0E] relative top-[2px]">Telegram</span></div>
+              </a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="Toastify" aria-live="polite" aria-atomic="false" aria-relevant="additions text"
+    aria-label="Notifications Alt+T"></section><next-route-announcer style="position: absolute;"
+    data-scrapbook-shadowdom="&lt;div aria-live=&quot;assertive&quot; id=&quot;__next-route-announcer__&quot; role=&quot;alert&quot; style=&quot;position: absolute; border: 0px; height: 1px; margin: -1px; padding: 0px; width: 1px; clip: rect(0px, 0px, 0px, 0px); overflow: hidden; white-space: nowrap; overflow-wrap: normal;&quot;&gt;&lt;/div&gt;"></next-route-announcer>
+  <div role="presentation" aria-hidden="true" class="MuiDialog-root MuiModal-root MuiModal-hidden css-h5z058">
+    <div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop css-919eu4"
+      style="opacity: 0; visibility: hidden;"></div>
+    <div tabindex="-1" data-testid="sentinelStart"></div>
+    <div class="MuiDialog-container bg-bas-orange-1/90 MuiDialog-scrollPaper css-ekeie0"
+      style="visibility: hidden; transform: translateY(844px);" role="presentation" tabindex="-1">
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperScrollPaper MuiDialog-paperWidthFalse css-1g5f7gc"
+        role="dialog" aria-labelledby="_r_0_" style="border-radius: 20px;">
+        <div
+          class="w-[770px] h-[600px] bg-[url(/images/passport/share_card_bg.png)] bg-cover py-8 px-10 pb-[35px] md-max:w-full md-max:h-fit md-max:px-4 md-max:overflow-x-auto md-max:overflow-hidden md-max:pb-10">
+          <div class="flex justify-between items-center gap-5 mb-[30px]">
+            <div class="text-[24px] text-bas-text-primary">Share Profile card</div><button class="active:scale-90"
+              type="button"><img class="w-[45] h-[45px] md-max:w-[30px] md-max:h-[30px]" alt="close"
+                src="icon-close.png"></button>
+          </div>
+          <div class="flex justify-center items-center w-[570px] md-max:w-full h-[320px] md-max:h-auto mx-auto"><span
+              class="MuiCircularProgress-root MuiCircularProgress-indeterminate MuiCircularProgress-colorPrimary text-black block css-z01bqi"
+              style="width: 40px; height: 40px;" role="progressbar"><svg class="MuiCircularProgress-svg css-13o7eu2"
+                viewBox="22 22 44 44">
+                <circle class="MuiCircularProgress-circle MuiCircularProgress-circleIndeterminate css-14891ef" cx="44"
+                  cy="44" r="20.2" fill="none" stroke-width="3.6"></circle>
+              </svg></span></div>
+          <div class="[&amp;_*]:border-transparent absolute top-0 left-0 z-[-1] opacity-0">
+            <div class="shrink-0 w-[570px] h-[320px] z-10 flex items-center justify-center relative rounded-[32px]"><img
+                class="absolute inset-0 z-1 object-contain" width="570" height="320" alt="card" src="bronze_card.png">
+              <div class="w-full h-full relative z-20"><img
+                  class="absolute top-[56px] right-[28px] z-[0] w-[130px] h-[130px]" alt="approve"
+                  src="gold_approve_icon.png">
+                <div class="absolute top-[45px] left-[160px]  leading-relaxed">
+                  <div class="h-5 flex items-center w-full whitespace-nowrap leading-relaxed"><span
+                      class="text-[#4C360F] text-[18px] font-bold leading-relaxed">-</span><span
+                      class="text-[#4C360F] text-[10px] ml-[5px] leading-relaxed">@ | 0x00000...0000001</span><img
+                      class="ml-[2px] w-[20px] h-[20px]" alt="right" src="icon_right_green.png"></div>
+                  <div class="w-[240px] h-[1px] bg-[#3F3A34] rounded-full opacity-40 mt-2 mb-2.5"></div>
+                  <div class="self-stretch w-[252px] h-[100px] justify-start text-yellow-950 leading-[1.5]">
+                    <div class="pr-3 line-clamp-5 break-word text-[12px]"></div>
+                  </div>
+                </div>
+                <div
+                  class="absolute top-[130px] right-[40px] text-right justify-center text-[#4C360F] text-[48px] font-bold">
+                  0</div>
+                <ul
+                  class="absolute bottom-[50px] left-[30px] w-[88%] h-[60px] flex gap-2 items-center flex-wrap overflow-hidden">
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="mt-10 flex justify-center gap-5"><button type="button"
+              class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn text-[24px] font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none text-black bg-[#FFD371] gap-2 w-[240px] h-[55px] md-max:w-[150px] md-max:h-[40px]"><span
+                class="text-[18px] font-[400] md-max:text-[14px]">Download</span></button><button type="button"
+              class="cursor-pointer flex items-center justify-center rounded-[30px] text-center border border-bas-border shadow-btn text-[24px] font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none text-black bg-[#FFD371] gap-2 w-[240px] h-[55px] md-max:w-[150px] md-max:h-[40px]"><span
+                class="block md-max:hidden mt-[5px]"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                  viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M18 15.6514L11.743 6.52948L11.7537 6.53802L17.3953 0H15.51L10.9142 5.32148L7.26456 0H2.32014L8.16167 8.5165L8.16096 8.51578L2 15.6514H3.88528L8.99475 9.7309L13.0556 15.6514H18ZM6.51756 1.42285L15.2966 14.2285H13.8026L5.01645 1.42285H6.51756Z"
+                    fill="black"></path>
+                </svg></span><span class="text-[18px] font-[400] md-max:text-[14px]">Share on X.com</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div tabindex="-1" data-testid="sentinelEnd"></div>
+  </div>
+  <div role="presentation" aria-hidden="true" class="MuiDialog-root MuiModal-root MuiModal-hidden css-h5z058">
+    <div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop css-919eu4"
+      style="opacity: 0; visibility: hidden;"></div>
+    <div tabindex="-1" data-testid="sentinelStart"></div>
+    <div class="MuiDialog-container bg-bas-pink-1/90 MuiDialog-scrollPaper css-ekeie0"
+      style="visibility: hidden; transform: translateY(844px);" role="presentation" tabindex="-1">
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper w-[490px] md-max:w-full md-max:max-w-[490px] MuiDialog-paperScrollPaper MuiDialog-paperWidthFalse css-1g5f7gc"
+        role="dialog" aria-labelledby="_r_1_" style="border-radius: 20px;">
+        <div
+          class="w-[490px] md-max:w-full bg-[url(/images/passport/twitter_bg.png)] bg-cover h-[445px] md-max:h-[fit-content] bg-white px-5 pt-5 pb-[35px]">
+          <div class="flex justify-between items-center">
+            <div
+              class="w-full text-bas-text-primary text-[24px] md-max:text-[20px] font-font-arial-hebrew-scholar tracking-wide">
+              Connect X</div><button class="shrink-0" type="button"><img
+                class="w-[45px] h-[45px] md-max:w-[35px] md-max:h-[35px]" alt="close" src="icon-close.png"></button>
+          </div>
+          <div class="mt-[65px] md-max:mt-[45px] flex flex-col justify-center items-center">
+            <div
+              class="flex bg-black rounded-full w-[110px] h-[110px] md-max:w-[90px] md-max:h-[90px] items-center justify-center relative">
+              <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70" fill="none">
+                <path
+                  d="M65 64.6927L41.5362 30.4855L41.5763 30.5176L62.7323 6H55.6625L38.4282 25.9555L24.7421 6H6.20053L28.1063 37.9369L28.1036 37.9342L5 64.6927H12.0698L31.2303 42.4909L46.4584 64.6927H65ZM21.9409 11.3357L54.8622 59.357H49.2597L16.3117 11.3357H21.9409Z"
+                  fill="white"></path>
+              </svg>
+            </div><button type="button"
+              class="cursor-pointer flex items-center text-white justify-center w-[450px] h-[70px] rounded-[30px] text-center border border-bas-border shadow-btn text-[24px] font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none mt-[60px] md-max:mt-[40px] bg-bas-pink-1 md-max:w-full md-max:h-[50px] md-max:text-[18px]">Connect</button>
+            <div class="text-bas-text-primary mt-[20px] text-[18px] md-max:text-[16px] tracking-tight">1/2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div tabindex="-1" data-testid="sentinelEnd"></div>
+  </div>
+  <div role="presentation" aria-hidden="true" class="MuiDialog-root MuiModal-root MuiModal-hidden css-h5z058">
+    <div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop css-919eu4"
+      style="opacity: 0; visibility: hidden;"></div>
+    <div tabindex="-1" data-testid="sentinelStart"></div>
+    <div class="MuiDialog-container bg-bas-blue-1/90 MuiDialog-scrollPaper css-ekeie0"
+      style="visibility: hidden; transform: translateY(844px);" role="presentation" tabindex="-1">
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper w-[490px] md-max:w-full md-max:max-w-[490px] MuiDialog-paperScrollPaper MuiDialog-paperWidthFalse css-1g5f7gc"
+        role="dialog" aria-labelledby="_r_2_" style="border-radius: 20px;">
+        <div
+          class="w-[490px] md-max:w-full bg-[url(/images/passport/tg_bg.png)] bg-cover h-[445px] md-max:h-[fit-content] bg-white px-5 pt-5 pb-[35px]">
+          <div class="flex justify-between items-center">
+            <div
+              class="w-full text-bas-text-primary text-[24px] md-max:text-[20px] font-font-arial-hebrew-scholar tracking-wide">
+              Connect Telegram</div><span role="button"
+              class="cursor-pointer shrink-0 w-[80px] h-[40px] opacity-80 bg-bas-blue-1 rounded-[100px] flex items-center justify-center"><span
+                class="text-[16px] text-white relative top-0.5">Skip</span></span>
+          </div>
+          <div class="mt-[65px] md-max:mt-[45px] flex flex-col justify-center items-center">
+            <div
+              class="flex bg-[#4CA8EF] rounded-full w-[110px] h-[110px] md-max:w-[90px] md-max:h-[90px] items-center justify-center relative">
+              <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70" fill="none">
+                <path
+                  d="M27.572 57.3015L28.5041 43.22L54.0706 20.1835C55.2025 19.1515 53.8376 18.6522 52.3396 19.551L20.7809 39.4915L7.13211 35.1639C4.20262 34.3316 4.16932 32.301 7.79791 30.8362L60.9616 10.3297C63.3918 9.23117 65.722 10.9289 64.7899 14.6574L55.7351 57.3015C55.1026 60.3309 53.2717 61.0633 50.7417 59.6651L36.9597 49.4785L30.3351 55.9034C29.5694 56.669 28.9369 57.3015 27.572 57.3015Z"
+                  fill="white"></path>
+              </svg>
+            </div>
+            <div class="mt-[60px] md-max:mt-[40px]"><iframe id="telegram-login-bnb_attestation_bot" src="index_1.html"
+                width="238" height="40" frameborder="0" scrolling="no"
+                style="overflow: hidden; color-scheme: light dark; border: medium; height: 40px; width: 220px;"></iframe>
+            </div>
+            <div class="text-bas-text-primary mt-[20px] text-[18px] md-max:text-[16px] tracking-tight">2/2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div tabindex="-1" data-testid="sentinelEnd"></div>
+  </div>
+  <div role="presentation" aria-hidden="true" class="MuiDialog-root MuiModal-root MuiModal-hidden css-h5z058">
+    <div aria-hidden="true" class="MuiBackdrop-root MuiModal-backdrop css-919eu4"
+      style="opacity: 0; visibility: hidden;"></div>
+    <div tabindex="-1" data-testid="sentinelStart"></div>
+    <div class="MuiDialog-container bg-bas-orange-1/90 MuiDialog-scrollPaper css-ekeie0"
+      style="visibility: hidden; transform: translateY(844px);" role="presentation" tabindex="-1">
+      <div
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper w-[490px] md-max:w-full md-max:max-w-[490px] MuiDialog-paperScrollPaper MuiDialog-paperWidthFalse css-1g5f7gc"
+        role="dialog" aria-labelledby="_r_3_" style="border-radius: 20px;">
+        <div
+          class="w-[490px] md-max:w-full bg-[url(/images/passport/invite_bg.png)] bg-cover min-h-[445px] md-max:min-h-[fit-content] px-5 pt-5 pb-[35px]">
+          <div class="flex justify-between items-center">
+            <div
+              class="w-full text-bas-text-primary text-[24px] md-max:text-[20px] font-font-arial-hebrew-scholar tracking-wide">
+              Welcome to BNB Passport</div><span role="button"
+              class="cursor-pointer shrink-0 w-[85px] h-[45px] bg-black/60 rounded-[100px] flex items-center justify-center"><span
+                class="text-[18px] text-bas-orange-1 relative top-0.5">Skip</span></span>
+          </div>
+          <div class="mt-[30px] md-max:mt-[20px] flex flex-col justify-center items-center">
+            <div
+              class="w-full px-[20px] py-[10px] flex items-center bg-[#F4F4F4]/70 rounded-[5px] text-bas-text-secondary">
+              <div class="text-sm font-normal leading-[1.2] tracking-tight relative top-0.5">Enter a code to boost your
+                start — or skip and join right away.</div>
+            </div>
+            <div class="mt-7 md-max:mt-5 w-full"><label for="invite-code" class="block mb-2.5 md-max:text-sm">Enter your
+                invitation code to log in!</label>
+              <div class="relative">
+                <div
+                  class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root text-[18px] md-max:text-[16px] css-y2xzp4">
+                  <div
+                    class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl css-1bp1ao6">
+                    <input aria-invalid="false" id="invite-code" placeholder="Invite code"
+                      class="MuiInputBase-input MuiOutlinedInput-input css-1x5jdmq" type="text" value="">
+                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline css-igs3ac">
+                      <legend class="css-ihdtdm"><span class="notranslate">​</span></legend>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-7 md-max:mt-5 w-full"><label class="block mb-2.5 md-max:text-sm">Twitter handle</label>
+              <div class="relative">
+                <div
+                  class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root text-[18px] md-max:text-[16px] text-bas-text-primary css-1ddvgyk">
+                  <div
+                    class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary Mui-disabled MuiInputBase-fullWidth MuiInputBase-formControl css-1bp1ao6">
+                    <input aria-invalid="false" disabled="" id="twitter-handle" maxlength="8"
+                      class="MuiInputBase-input MuiOutlinedInput-input Mui-disabled css-1x5jdmq" type="text" value="@">
+                    <fieldset aria-hidden="true" class="MuiOutlinedInput-notchedOutline css-igs3ac">
+                      <legend class="css-ihdtdm"><span class="notranslate">​</span></legend>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div><button type="button"
+            class="cursor-pointer flex items-center justify-center w-[450px] h-[70px] rounded-[30px] text-center border border-bas-border shadow-btn text-[24px] font-normal font-font-arial-hebrew-scholar tracking-wide active:translate-y-[5px] active:shadow-none mt-[60px] md-max:mt-[40px] text-[#0E0E0E] bg-[#FFD371] md-max:w-full md-max:h-[50px] md-max:text-[18px]">Continue</button>
+        </div>
+      </div>
+    </div>
+    <div tabindex="-1" data-testid="sentinelEnd"></div>
+  </div>
+  <script
+    data-scrapbook-elem="basic-loader">(function () { var k1 = "data-scrapbook-shadowdom", k2 = "data-scrapbook-canvas", k3 = "data-scrapbook-input-indeterminate", k4 = "data-scrapbook-input-checked", k5 = "data-scrapbook-option-selected", k6 = "data-scrapbook-input-value", k7 = "data-scrapbook-textarea-value", k8 = "data-scrapbook-adoptedstylesheets", k9 = /^data-scrapbook-adoptedstylesheet-(\d+)$/, k10 = "data-scrapbook-shadowdom-mode", k11 = "data-scrapbook-shadowdom-clonable", k12 = "data-scrapbook-shadowdom-delegates-focus", k13 = "data-scrapbook-shadowdom-serializable", k14 = "data-scrapbook-shadowdom-slot-assignment", k15 = "data-scrapbook-slot-assigned", k16 = "data-scrapbook-slot-index", k17 = /^scrapbook-slot-index=(\d+)$/, k18 = '/scrapbook-slot-index', d = document, r = d.documentElement, $s = !!r.attachShadow, $as = !!d.adoptedStyleSheets, $c = !!window.HTMLCanvasElement, $sa = !!d.createElement('slot').assign, sle = [], sls = [], slt = function (r) { if ($sa) { var E = r.childNodes, i, e, s, m; for (i = 0; i < E.length; i++) { e = E[i]; if (e.nodeType === 8) { s = e.nodeValue; if (m = s.match(k17)) { s = e.nextSibling; if (s.nodeType === 3) { sls[m[1]] = s; } r.removeChild(e); i--; } else if (s === k18) { r.removeChild(e); i--; } } } } }, sl = function () { var i = sle.length, j, d, e; while (i--) { d = sle[i]; e = d.elem; d = d.value.split(','); j = d.length; while (j--) { d[j] = sls[parseInt(d[j], 10)]; } try { e.assign.apply(e, d); } catch (ex) { console.error(ex); } } }, asl = (function (r) { var l = [], E, i, e, m, c, j; if ($as) { E = r.attributes; i = E.length; while (i--) { e = E[i]; if (!(m = e.nodeName.match(k9))) { continue; } c = l[m[1]] = new CSSStyleSheet(); r.removeAttribute(m[0]); m = e.nodeValue.split('\n\n'); j = m.length; while (j--) { try { m[j] && c.insertRule(m[j]); } catch (ex) { console.error(ex); } } } } return l; })(r), as = function (d, e) { var l, i, I; if ($as && (l = e.getAttribute(k8)) !== null) { l = l.split(','); for (i = 0, I = l.length; i < I; i++) { d.adoptedStyleSheets.push(asl[l[i]]); } e.removeAttribute(k8); } }, fn = function (r) { var E = r.querySelectorAll ? r.querySelectorAll("*") : r.getElementsByTagName("*"), i = E.length, e, d, s, m; while (i--) { e = E[i]; s = e.shadowRoot; if ($s && (d = e.getAttribute(k1))) { if (!s) { try { s = e.attachShadow({ mode: (m = e.getAttribute(k10)) !== null ? m : 'open', clonable: e.hasAttribute(k11), delegatesFocus: e.hasAttribute(k12), serializable: e.hasAttribute(k13), slotAssignment: (m = e.getAttribute(k14)) !== null ? m : void 0, }); s.innerHTML = d; } catch (ex) { console.error(ex); } } e.removeAttribute(k1); e.removeAttribute(k10); e.removeAttribute(k11); e.removeAttribute(k12); e.removeAttribute(k13); e.removeAttribute(k14); } if ($c && (d = e.getAttribute(k2)) !== null) { (function () { var c = e, g = new Image(); g.onload = function () { c.getContext('2d').drawImage(g, 0, 0); }; g.src = d; })(); e.removeAttribute(k2); } if ((d = e.getAttribute(k3)) !== null) { e.indeterminate = true; e.removeAttribute(k3); } if ((d = e.getAttribute(k4)) !== null) { e.checked = d === 'true'; e.removeAttribute(k4); } if ((d = e.getAttribute(k5)) !== null) { e.selected = d === 'true'; e.removeAttribute(k5); } if ((d = e.getAttribute(k6)) !== null) { e.value = d; e.removeAttribute(k6); } if ((d = e.getAttribute(k7)) !== null) { e.value = d; e.removeAttribute(k7); } if ($sa && (d = e.getAttribute(k15)) !== null) { sle.push({ elem: e, value: d }); e.removeAttribute(k15); } if ($sa && (d = e.getAttribute(k16)) !== null) { sls[d] = e; e.removeAttribute(k16); } if (s) { slt(e); as(s, e); fn(s); } } }; as(d, r); fn(d); sl(); })()</script>
+</body>
+
+</html>
